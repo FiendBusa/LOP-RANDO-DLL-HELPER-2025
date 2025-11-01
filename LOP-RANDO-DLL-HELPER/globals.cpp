@@ -10,6 +10,8 @@ uint8_t currentChapter = 0;
 
 uintptr_t returnInjectPinoBaseAddress = 0;
 
+uintptr_t returnInjectNpcStatInfo = 0;
+
 
 const unsigned char LD_Outer_Station[] = {
     0x4C, 0x44, 0x5F, 0x4F, 0x75, 0x74, 0x65, 0x72, 0x5F, 0x53, 0x74, 0x61, 0x74, 0x69, 0x6F, 0x6E, 0x5F,0x44,0x53,0x4E //0x5F, 0x44, 0x53, 0x4E
@@ -213,7 +215,7 @@ const int miniboss_hp_data[] = {
 const int miniboss_hp_data_assign[] = {
     550,//CHP1
     1584,//CH2
-    2980,//CH2-CH4
+    3980,//CH3-CH4 2980
     9871,//CH5-CH6
     11023,//CH7-CH11
     11952//CH12-CH13
@@ -252,32 +254,34 @@ const size_t chapter_one_hp_data_size = sizeof(chapter_one_hp_data) / sizeof(cha
 const int chapter_two_hp_data[] = { 311, 249,233, 280, 218, 420 }; //2491, 1916, 2728
 const size_t  chapter_two_hp_data_size = sizeof(chapter_two_hp_data) / sizeof(chapter_two_hp_data[0]);
 
-const int chapter_three_hp_data[] = { 264, 603, 555, 339, 302, 362, 424 }; //4342 4442, 2978
+const int chapter_three_hp_data[] = { 603, 555, 439, 462, 462, 424 }; //4342 4442, 2978 264, 302
 const size_t  chapter_three_hp_data_size = sizeof(chapter_three_hp_data) / sizeof(chapter_three_hp_data[0]);
 
-const int chapter_four_hp_data[] = { 402, 313, 447, 705, 380, 536, 503, 469 }; //5082, 2281, 4419, 805
+const int chapter_four_hp_data[] = { 482, 493, 447, 705, 480, 536, 503, 469 }; //5082, 2281, 4419, 805 313
 const size_t  chapter_four_hp_data_size = sizeof(chapter_four_hp_data) / sizeof(chapter_four_hp_data[0]);
 
 const int chapter_five_hp_data[] = { 619, 639, 673, 542, 581, 725, 525 }; //3183, 2984, 2602, 4739, 4784, 2862 273
 const size_t  chapter_five_hp_data_size = sizeof(chapter_five_hp_data) / sizeof(chapter_five_hp_data[0]);
 
-const int chapter_six_hp_data[] = { 742, 685, 771, 514, 457, 914, 930, 950, 628, 614, 642 }; //4356 3753 400 2136 1877 514
-const size_t  chapter_six_hp_data_size = sizeof(chapter_six_hp_data) / sizeof(chapter_six_hp_data[0]);
+const int chapter_six_hp_data[] = { 816, 753, 848, 765, 702, 1005, 1023, 1045, 690, 675, 706 }; //4356 3753 400 2136 1877 514
+const size_t chapter_six_hp_data_size = sizeof(chapter_six_hp_data) / sizeof(chapter_six_hp_data[0]);
 
-const int chapter_seven_hp_data[] = { 779, 719, 810, 540, 480, 960, 976, 998, 659, 645, 674 }; //6480 5863 4510 3514 7406 6608
-const size_t  chapter_seven_hp_data_size = sizeof(chapter_seven_hp_data) / sizeof(chapter_seven_hp_data[0]);
+const int chapter_seven_hp_data[] = { 856, 790, 891, 794, 728, 1056, 1073, 1097, 724, 709, 741 }; //6480 5863 4510 3514 7406 6608
+const size_t chapter_seven_hp_data_size = sizeof(chapter_seven_hp_data) / sizeof(chapter_seven_hp_data[0]);
 
-const int chapter_eight_hp_data[] = { 818, 755, 850, 767, 804, 1008, 1025, 1048, 692, 677, 708 };
-const size_t  chapter_eight_hp_data_size = sizeof(chapter_eight_hp_data) / sizeof(chapter_eight_hp_data[0]);
+const int chapter_eight_hp_data[] = { 899, 830, 935, 843, 884, 1108, 1127, 1152, 761, 744, 778 };
+const size_t chapter_eight_hp_data_size = sizeof(chapter_eight_hp_data) / sizeof(chapter_eight_hp_data[0]);
 
-const int chapter_nine_hp_data[] = { 859, 793, 892, 795, 829, 1058, 1076, 1100, 727, 711, 743 };
-const size_t  chapter_nine_hp_data_size = sizeof(chapter_nine_hp_data) / sizeof(chapter_nine_hp_data[0]);
+const int chapter_nine_hp_data[] = { 944, 872, 981, 874, 911, 1163, 1183, 1210, 799, 782, 817 };
+const size_t chapter_nine_hp_data_size = sizeof(chapter_nine_hp_data) / sizeof(chapter_nine_hp_data[0]);
 
-const int chapter_eleven_hp_data[] = { 988, 912, 1026, 1217, 1237, 1265, 836, 818, 854 };
-const size_t  chapter_eleven_hp_data_size = sizeof(chapter_eleven_hp_data) / sizeof(chapter_eleven_hp_data[0]);
+const int chapter_eleven_hp_data[] = { 1086, 1003, 1128, 1338, 1360, 1391, 919, 899, 939 };
+const size_t chapter_eleven_hp_data_size = sizeof(chapter_eleven_hp_data) / sizeof(chapter_eleven_hp_data[0]);
 
-const int chapter_twelve_hp_data[] = { 1136, 1049, 1180, 1400, 1423, 1455, 961, 941, 982 };
-const size_t  chapter_twelve_hp_data_size = sizeof(chapter_twelve_hp_data) / sizeof(chapter_twelve_hp_data[0]);
+const int chapter_twelve_hp_data[] = { 1249, 1153, 1298, 1540, 1565, 1600, 1057, 1035, 1080 };
+const size_t chapter_twelve_hp_data_size = sizeof(chapter_twelve_hp_data) / sizeof(chapter_twelve_hp_data[0]);
 
-const int chapter_thirteen_hp_data[] = { 1306, 1206, 1357, 1610, 1636, 1673, 1105, 1082, 1129 }; //678  774
-const size_t  chapter_thirteen_hp_data_size = sizeof(chapter_thirteen_hp_data) / sizeof(chapter_thirteen_hp_data[0]);
+const int chapter_thirteen_hp_data[] = { 1436, 1326, 1492, 1771, 1799, 1840, 1215, 1190, 1241 }; //678  774
+const size_t chapter_thirteen_hp_data_size = sizeof(chapter_thirteen_hp_data) / sizeof(chapter_thirteen_hp_data[0]);
+
+bool debugMode = false;

@@ -13,9 +13,6 @@
 #include "functions.h"
 
 
-//#include "bass.h"
-
-//#pragma comment(lib,"bass.lib")
 
 /*Author: Fiend Busa*/
 
@@ -43,33 +40,7 @@ void NopMemory(void* address, size_t size) {
 
 
 
-void dumpMemoryToFile(DWORD_PTR address, size_t size, const std::string& filePath) {
-    if (IsBadReadPtr((void*)address, size)) {
-        std::cerr << "Invalid memory address!" << std::endl;
-        return;
-    }
 
-    // Open the file in append mode
-    std::ofstream file(filePath, std::ios::out | std::ios::app);
-    if (!file.is_open()) {
-        std::cerr << "Failed to open file for writing: " << filePath << std::endl;
-        return;
-    }
-
-    // Write a separator or header for each new dump
-    file << "\n--- Memory Dump ---\n";
-
-    // Dump the memory
-    file << "Memory dump at address 0x" << std::hex << address << ":" << std::endl;
-    for (size_t i = 0; i < size; ++i) {
-        unsigned char* byteAddress = (unsigned char*)(address + i);
-        file << std::hex << std::setw(2) << std::setfill('0') << (int)*byteAddress << " ";
-        if ((i + 1) % 16 == 0) file << "\n"; // New line after 16 bytes
-    }
-
-    file << "\n"; // Separate each dump with a newline
-    file.close();
-}
 
 TCHAR* GetExecutablePath(TCHAR* exePath, DWORD size) {
     GetModuleFileName(NULL, exePath, size);
@@ -88,27 +59,19 @@ void LoadConfig() {
 
 }
 
-bool compareMemory(DWORD_PTR address, const std::vector<unsigned char>& pattern) {
-    if (IsBadReadPtr((void*)address, pattern.size())) {
-        std::cerr << "Invalid memory address!" << std::endl;
-        return false;
-    }
 
 
-    for (size_t i = 0; i < pattern.size(); ++i) {
-        unsigned char* byteAddress = (unsigned char*)(address + i);
-        if (*byteAddress != pattern[i]) {
-            return false;
-        }
-    }
-    return true;
-}
 
+
+
+/*1D17F47*/
+/*0x211DB40*/
 
 HookInfo hooks[] = {
-    {0x1F93E60, 16, InjectLvlHelper, "InjecLvlHelper", &returnInjectLvlHelper, 0},
-    {0x1AC0807, 15, InjectHPScaler, "InjectHPScaler", &returnInjectHPScaler, 0},
-    //{0x3EA5449, 16, InjectPinoBaseAddress,"InjectPinoBaseAddress", &returnInjectPinoBaseAddress,0}
+    {0x2132640, 16, Hooks::InjectLvlHelper, "InjecLvlHelper", &returnInjectLvlHelper, 0},
+    {0x1D2A437, 21, Hooks::InjectNpcStatInfo, "InjectNpcStatInfo", &returnInjectNpcStatInfo, 0},
+
+
 };
 
 bool Hook(void* hookAddress, void* myFunc, int len, int nopeLen = 0) {
@@ -131,6 +94,7 @@ bool Hook(void* hookAddress, void* myFunc, int len, int nopeLen = 0) {
             *((BYTE*)hookAddress + len + i) = 0x90;
         }
     }
+    
 
     VirtualProtect(hookAddress, len, oldProtect, &oldProtect);
 
@@ -147,9 +111,7 @@ void ApplyHooks(HookInfo* hooks, int count, DWORD_PTR baseAddress) {
             *(hooks[i].returnAddress) = hookAddress + hooks[i].length;
         }
         if (!Hook((void*)hookAddress, hooks[i].hookFunction, hooks[i].length, hooks[i].nopeLen)) {
-            std::stringstream ss;
-            //ss << "Failed to hook: " << hooks[i].hookName << " at address: 0x" << std::hex << hookAddress;
-            MessageBoxA(NULL, ss.str().c_str(), "Hook Error", MB_OK | MB_ICONERROR);
+
         }
     }
 }
@@ -173,15 +135,18 @@ void WriteMemory(void* address, const void* buffer, size_t size) {
 
 
 DWORD WINAPI MainThread(LPVOID param) {
-    Sleep(8000);
+    Sleep(5000);
+    //MessageBoxA(NULL, "Failed to get base address of modules. \nEnemy HP will NOT be scaled", "ERROR", MB_OK);
 
     lopBaseAddress = (DWORD_PTR)GetModuleHandle(L"LOP-Win64-Shipping.exe");
+
+    //lopBaseAddress = (DWORD_PTR)GetModuleHandle(L"LOP-Win64-Shipping.exe");
 
     injectHPScaler0875 += lopBaseAddress;
     
 
     if (lopBaseAddress == 0) {
-        MessageBoxA(NULL, "Failed to get base address of modules. \nEnemy HP will NOT be scaled", "ERROR", MB_OK);
+        //MessageBoxA(NULL, "Failed to get base address of modules. \nEnemy HP will NOT be scaled", "ERROR", MB_OK);
         return 0;
     }
 

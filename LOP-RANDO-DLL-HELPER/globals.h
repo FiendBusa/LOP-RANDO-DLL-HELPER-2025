@@ -12,6 +12,9 @@ extern "C" uint8_t currentChapter;
 //GET PLAYER BASE ADDRESS
 extern "C" uintptr_t returnInjectPinoBaseAddress;
 
+
+extern "C" uintptr_t returnInjectNpcStatInfo;
+
 //CHAPTER 1
 extern "C" const unsigned char LD_Outer_Station[];
 extern "C" size_t LD_Outer_Station_Size;
@@ -132,3 +135,5 @@ extern const size_t hotel_puppet_training_hp_data_size;
 
 extern const int stalker_rabbit_hp_data[];
 extern const size_t stalker_rabbit_hp_data_size;
+
+extern bool debugMode;
